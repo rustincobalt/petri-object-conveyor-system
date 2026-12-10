@@ -1,0 +1,123 @@
+@startuml
+class conveyor.model.VerificationRunner {
+- {static} double DURATION
+- {static} double EPS
++ {static} void main(String[])
+- {static} void run(Scenario,PrintWriter)
+- {static} long checkMarking(ConveyorModel,Scenario)
+- {static} void checkResources(PetriSim,Scenario)
+- {static} void verify(SimulationStatistics,Scenario,long)
+- {static} void writeResults(PrintWriter,Scenario,SimulationStatistics,long)
+- {static} void require(boolean,String,Scenario)
+}
+
+
+class conveyor.model.VerificationRunner$Scenario {
+- String name
+- int n
+- int q
+- double arrival
+- double service
+- double movement
+- double returning
++ double service()
++ double movement()
++ double arrival()
++ int q()
++ String name()
++ int n()
++ double returning()
+}
+
+
+class conveyor.model.ConveyorModel {
+- {static} double DEFAULT_ADJACENT_DELAY
+- {static} double DEFAULT_RETURN_DELAY
+- PetriObjModel model
+- PetriSim[] devices
+- double duration
+- double warmup
+- boolean started
+- boolean finished
+- SimulationStatistics statistics
+- double checkpointInterval
+- double nextCheckpoint
+- Consumer<Observation> observer
+~ PetriObjModel getModel()
++ void runWithObservations(double,Consumer<Observation>)
+- Observation observation(double)
++ int[] run()
++ SimulationStatistics getStatistics()
++ List<Part> getCompletedParts()
+}
+
+
+class conveyor.model.ConveyorModel$Observation {
+- double time
+- double throughput
+- double meanResidence
+- double meanBusy
+- double[] utilizations
++ double time()
++ double meanResidence()
++ double[] utilizations()
++ double meanBusy()
++ double throughput()
+}
+
+
+class conveyor.model.SimulationStatistics {
+- double duration
+- double[] busyTime
+- double[] busyCountTime
+- double[] queueArea
+- double observedTime
+- int[] completed
+- List<Part> parts
+~ void observe(double,PetriSim[])
+~ void finish(List<Part>,int[])
++ double getDuration()
++ int[] getCompletedCounts()
++ long getCompletedCount()
++ double getThroughput()
+~ double[] getCumulativeUtilizations()
++ double[] getDeviceUtilizations()
++ double[] getMeanQueueLengths()
++ double[] getBusyDeviceProbabilities()
++ double getMeanBusyDevices()
++ double getBusyDeviceVariance()
++ List<Part> getCompletedParts()
++ double[] getResidenceTimes()
++ double getMeanResidenceTime()
++ double getResidenceTimeVariance()
++ double getResidenceTimeStdDev()
++ double getMinResidenceTime()
++ double getMaxResidenceTime()
+}
+
+
+class conveyor.model.Generator {
+~ {static} double DEFAULT_ARRIVAL_INTERVAL
+~ {static} int P_OUTPUT
+- PetriNet net
++ PetriNet getNet()
+}
+
+
+class conveyor.model.ServingDevice {
+~ {static} int P_INPUT
+~ {static} int P_OUTPUT
+~ {static} int P_CAPTURED
+~ {static} int P_COMPLETED
+~ {static} int T_PROCESS
+~ {static} double DEFAULT_MEAN_SERVICE_TIME
+- PetriNet net
++ PetriNet getNet()
+}
+
+
+
+
+conveyor.model.VerificationRunner +.. conveyor.model.VerificationRunner$Scenario
+conveyor.model.ConveyorModel +.. conveyor.model.ConveyorModel$Observation
+@enduml

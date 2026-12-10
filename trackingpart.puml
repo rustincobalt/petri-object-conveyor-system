@@ -1,0 +1,40 @@
+@startuml
+class conveyor.trackingpart.Part {
+- double arrivalTime
+- double exitTime
++ double getArrivalTime()
++ double getExitTime()
++ double getResidenceTime()
+~ void setExitTime(double)
+}
+
+
+class conveyor.trackingpart.PartPlace {
+- boolean partStorage
+- Deque<Part> parts
++ boolean isPartStorage()
+~ void addPart(Part)
+~ Part removePart()
++ List<Part> getParts()
+- void validate()
++ PartPlace clone()
+}
+
+
+class conveyor.trackingpart.PartTransition {
++ {static} int NONE
+- int source
+- int destination
+- Deque<Part> parts
++ void actIn(PetriP[],double)
++ void actOut(PetriP[],double)
+- void validate()
++ PartTransition clone()
+}
+
+
+
+
+lib.PetriObj.PetriP <|-- conveyor.trackingpart.PartPlace
+lib.PetriObj.PetriT <|-- conveyor.trackingpart.PartTransition
+@enduml
